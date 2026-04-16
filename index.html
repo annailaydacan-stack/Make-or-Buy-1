@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOB | Make or Buy UEK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #050505;
+            --white: #ffffff;
+            --uek-green: #006400;
+            --accent-orange: #ff4500;
+            --gray: #1a1a1a;
+            --text-dim: #888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--black); 
+            color: var(--white); 
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            selection-background-color: var(--uek-green);
+        }
+
+        h1, h2, h3, .quote { font-family: 'Syne', sans-serif; text-transform: uppercase; }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Background Grain Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+
+        .logo-img { height: 50px; filter: brightness(0) invert(1); }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.85;
+            letter-spacing: -5px;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 500px;
+            color: var(--text-dim);
+            border-left: 2px solid var(--uek-green);
+            padding-left: 20px;
+        }
+
+        /* Striking Quote Section */
+        .quote-section {
+            padding: 150px 5%;
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .big-quote {
+            font-size: clamp(2rem, 5vw, 5rem);
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .highlight { color: var(--uek-green); }
+
+        /* Events / Bento Grid */
+        .section-label {
+            padding: 100px 5% 20px;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: var(--text-dim);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            padding: 0 5% 100px;
+        }
+
+        .card {
+            background: var(--gray);
+            border-radius: 0px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.5s transform cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .card:hover { transform: scale(0.98); }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+
+        .card:hover .card-img { filter: grayscale(0%); opacity: 1; }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            width: 100%;
+        }
+
+        /* Custom Grid Layout */
+        .item-lg { grid-column: span 8; height: 600px; }
+        .item-sm { grid-column: span 4; height: 600px; }
+        .item-md { grid-column: span 6; height: 400px; }
+
+        /* Stats Section */
+        .stats-bar {
+            display: flex;
+            border-top: 1px solid var(--gray);
+            border-bottom: 1px solid var(--gray);
+            padding: 60px 5%;
+            justify-content: space-between;
+        }
+
+        .stat-item h3 { font-size: 3rem; color: var(--uek-green); }
+        .stat-item p { font-size: 12px; color: var(--text-dim); letter-spacing: 2px; }
+
+        footer {
+            padding: 100px 5% 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .footer-big-text { font-size: 5vw; line-height: 1; letter-spacing: -3px; }
+
+        .btn-join {
+            background: var(--white);
+            color: var(--black);
+            padding: 20px 40px;
+            text-decoration: none;
+            font-family: 'Syne';
+            font-weight: 800;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-join:hover { background: var(--uek-green); color: white; }
+
+        @media (max-width: 768px) {
+            .item-lg, .item-sm, .item-md { grid-column: span 12; height: 400px; }
+            footer { flex-direction: column; align-items: flex-start; gap: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <!-- REPLACE THIS WITH YOUR WHITE LOGO FILE -->
+        <img src="https://i.ibb.co/Lzr7YFz/mob-white.png" alt="MOB Logo" class="logo-img">
+        <div class="nav-links">
+            <a href="#about">Mission</a>
+            <a href="#events">Initiatives</a>
+            <a href="https://www.linkedin.com/company/make-or-buy-uek/" target="_blank">LinkedIn</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="hero-title">MAKE<br>OR BUY.</h1>
+        <p class="hero-subtitle">Student Science Club at Krakow University of Economics. Bridging the gap between the classroom and the trading floor.</p>
+    </header>
+
+    <section class="quote-section" id="about">
+        <h2 class="big-quote">
+            "IT'S NOT <span class="highlight">JUST A CLUB.</span><br>
+            IT'S A STRATEGIC <br>NETWORK."
+        </h2>
+        <p style="margin-top: 40px; max-width: 600px; font-size: 1.1rem;">
+            At MOB, we believe the best way to study business is to step directly into it. From Negotiation Labs to the 2026 Global Exchange Conference, we bring industry giants to the halls of UEK.
+        </p>
+    </section>
+
+    <div class="section-label" id="events">SELECTED INITIATIVES / 2025-2026</div>
+    
+    <div class="grid">
+        <!-- Event 1 -->
+        <div class="card item-lg">
+            <!-- Replace with Global Exchange Conference Image -->
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200" class="card-img">
+            <div class="card-content">
+                <h3>Global Exchange Conference 2026</h3>
+                <p>Connecting international industry leaders with ambitious students.</p>
+            </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="card item-sm">
+            <!-- Replace with Negotiation Labs Image -->
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800" class="card-img">
+            <div class="card-content">
+                <h3>Negotiation Labs</h3>
+                <p>Mastering the art of international business deals.</p>
+            </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="card item-md">
+            <!-- Replace with Dr Marek Dietl Image -->
+            <img src="https://images.unsplash.com/photo-1474631245212-32dc3c8310c6?auto=format&fit=crop&w=800" class="card-img">
+            <div class="card-content">
+                <h3>The Modern World Series</h3>
+                <p>Insights from former presidents of the Warsaw Stock Exchange.</p>
+            </div>
+        </div>
+
+        <!-- Event 4 -->
+        <div class="card item-md">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800" class="card-img">
+            <div class="card-content">
+                <h3>International Research</h3>
+                <p>Analyzing global market dynamics and CRM strategies.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>PRACTICAL KNOWLEDGE</p>
+        </div>
+        <div class="stat-item">
+            <h3>GLOBAL</h3>
+            <p>NETWORK REACH</p>
+        </div>
+        <div class="stat-item">
+            <h3>ENG</h3>
+            <p>PRIMARY LANGUAGE</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-big-text">
+            READY TO <br><span class="highlight">EVOLVE?</span>
+        </div>
+        <div>
+            <a href="https://www.linkedin.com/company/make-or-buy-uek/" class="btn-join">JOIN THE NETWORK</a>
+            <p style="margin-top: 20px; color: var(--text-dim); font-size: 10px; letter-spacing: 2px;">
+                UEK KRAKÓW • DEPT. OF COMMERCE & MARKET INSTITUTIONS
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple parallax for the cards on scroll
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.card-img');
+            let scroll = window.pageYOffset;
+            cards.forEach(img => {
+                let speed = 0.05;
+                img.style.transform = `translateY(${scroll * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
